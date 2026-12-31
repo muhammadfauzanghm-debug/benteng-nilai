@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BENTENG | Modul Benteng Nilai - Kesedaran Ancaman Ekstremisme Belia</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            benteng: {
+              dark: '#0F172A',
+              indigo: '#1E3A8A',
+              teal: '#0D9488',
+              amber: '#D97706',
+              red: '#DC2626',
+              bg: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya khusus untuk animasi lembut dan mod cetakan */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sembunyikan bar skrol untuk tab mudah alih */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gaya cetakan mesra fasilitator */
+    @media print {
+      nav, .no-print, footer {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .print-expand {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#0D9488]/20 selection:text-[#0F172A]">
+
+  <!-- ================= NAVIGASI UTAMA (STICKY NAVBAR) ================= -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo Perisai BENTENG -->
+        <button onclick="switchTab('utama')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-[#2DD4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-[#0F172A] leading-none">BENTENG</span>
+            <span class="block text-[11px] font-medium text-[#0D9488] tracking-wide mt-0.5">MODUL BENTENG NILAI</span>
+          </div>
+        </button>
+
+        <!-- Menu Navigasi Desktop -->
+        <div class="hidden md:flex items-center gap-1.5" id="desktop-nav">
+          <button onclick="switchTab('utama')" data-tab="utama" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Utama</button>
+          <button onclick="switchTab('simulasi')" data-tab="simulasi" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Simulasi &amp; Kuiz</button>
+          <button onclick="switchTab('semakan')" data-tab="semakan" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Semakan Fakta</button>
+          <button onclick="switchTab('bantuan')" data-tab="bantuan" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Bantuan Pantas</button>
+          <button onclick="switchTab('fasilitator')" data-tab="fasilitator" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Pelan Fasilitator</button>
+        </div>
+
+        <!-- Butang Kecemasan Pantas (Desktop) -->
+        <div class="hidden lg:flex items-center">
+          <button onclick="switchTab('bantuan')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-[#DC2626] hover:bg-red-100 border border-red-200 text-xs font-bold transition-colors">
+            <span class="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse"></span>
+            Aduan 999 / MCMC
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Mudah Alih (Scrollable Horizontal Pills) -->
+      <div class="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5" id="mobile-nav">
+        <button onclick="switchTab('utama')" data-tab="utama" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Utama</button>
+        <button onclick="switchTab('simulasi')" data-tab="simulasi" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Simulasi &amp; Kuiz</button>
+        <button onclick="switchTab('semakan')" data-tab="semakan" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Semakan Fakta</button>
+        <button onclick="switchTab('bantuan')" data-tab="bantuan" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Bantuan Pantas</button>
+        <button onclick="switchTab('fasilitator')" data-tab="fasilitator" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">Pelan Fasilitator</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= KANDUNGAN UTAMA ================= -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ================================================================ -->
+    <!-- BAHAGIAN 1: UTAMA (PENGENALAN & KERANGKA FALSAFAH)               -->
+    <!-- ================================================================ -->
+    <section id="tab-utama" class="tab-section fade-in space-y-12">
+
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0F172A] text-white p-7 sm:p-12 shadow-xl">
+        <div class="absolute top-0 right-0 -mt-16 -mr-16 w-72 h-72 rounded-full bg-[#0D9488]/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-72 h-72 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-200 mb-5">
+            <span>CTU 556 • Falsafah &amp; Cabaran Semasa</span>
+            <span class="w-1 h-1 rounded-full bg-teal-300"></span>
+            <span>Inisiatif Belia Gen Z (15–30 Tahun)</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            BENTENG: Pertahanan Intelektual Belia Malaysia
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+            <strong>Modul Benteng Nilai</strong> dibina sebagai perisai awal menangani ancaman fahaman ekstremisme digital—merangkumi polarisasi algoritma media sosial, ruang gema (<em>echo chamber</em>), manipulasi emosi, serta propaganda janaan kecerdasan buatan (AI).
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3.5">
+            <button onclick="switchTab('simulasi')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0D9488] hover:bg-teal-600 text-white font-bold text-sm shadow-lg shadow-teal-900/30 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Mula Simulasi &amp; Kuiz
+            </button>
+            <button onclick="switchTab('semakan')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-sm backdrop-blur-sm transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Semak Fakta Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simbolik Nama: Benteng & Nilai -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Simbolik Nama "Benteng Nilai"</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Gabungan pertahanan kognitif luaran dan kompas moral dalaman bagi membina jati diri belia yang kental.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-[#1E3A8A] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">BENTENG (Pertahanan Awal)</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Melambangkan struktur pertahanan intelektual dan psikologi peringkat awal bagi menapis peperangan psikologi, propaganda digital, berita palsu, serta manipulasi emosi sebelum fahaman melampau meresap ke dalam pemikiran belia.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">NILAI (Kompas Moral Dalaman)</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Merujuk kepada pegangan prinsip murni—<strong>wasatiyyah (kesederhanaan), rasionalitas, empati, toleransi, dan patriotisme</strong>—yang memandu keputusan harian belia dalam ruang digital dan kehidupan bermasyarakat majmuk.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Dimensi Falsafah Teras -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Kerangka Teori CTU 556</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">3 Dimensi Falsafah Teras</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Klik mana-mana kad dimensi untuk melihat aplikasi praktikalnya dalam menangkis ekstremisme digital.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Kad 1: Epistemologi -->
+          <div onclick="togglePhilosophyDetail('epist')" class="cursor-pointer bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-[#1E3A8A] shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-[#1E3A8A] text-xs font-bold">Dimensi 1</span>
+                <span class="text-xs font-semibold text-slate-400">Plato &amp; Goldman (1999)</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-2">Epistemologi (Ilmu &amp; Kebenaran)</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Membina pemikiran kritis untuk menilai sumber, bukti, dan kesahihan maklumat di media sosial agar tidak terperangkap dalam kepercayaan palsu.
+              </p>
+            </div>
+            <div id="phil-epist" class="hidden mt-4 pt-4 border-t border-slate-100 text-xs text-slate-700 bg-indigo-50/50 p-3 rounded-xl">
+              <strong>Aplikasi Digital:</strong> Menggunakan konsep <em>Social Epistemology</em> Alvin Goldman untuk mengesahkan autoriti sumber, menolak khabar angin tular, dan mengenal pasti kandungan janaan AI.
+            </div>
+            <div class="mt-4 text-xs font-bold text-[#1E3A8A] flex items-center gap-1">
+              <span>Lihat aplikasi praktikal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+
+          <!-- Kad 2: Aksiologi & Etika -->
+          <div onclick="togglePhilosophyDetail('aksio')" class="cursor-pointer bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-[#0D9488] shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] text-xs font-bold">Dimensi 2</span>
+                <span class="text-xs font-semibold text-slate-400">Aristotle (Golden Mean)</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-2">Aksiologi &amp; Etika (Nilai Murni)</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Memupuk <em>Virtue Ethics</em> dan kesederhanaan (wasatiyyah), kebijaksanaan, keadilan, serta menolak sebarang bentuk fanatisme melampau.
+              </p>
+            </div>
+            <div id="phil-aksio" class="hidden mt-4 pt-4 border-t border-slate-100 text-xs text-slate-700 bg-teal-50/50 p-3 rounded-xl">
+              <strong>Aplikasi Digital:</strong> Mengamalkan jalan tengah (<em>Golden Mean</em>) apabila berdepan provokasi—tidak bersikap acuh tak acuh, tetapi juga tidak bertindak agresif atau taksub.
+            </div>
+            <div class="mt-4 text-xs font-bold text-[#0D9488] flex items-center gap-1">
+              <span>Lihat aplikasi praktikal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+
+          <!-- Kad 3: Falsafah Politik & Kemasyarakatan -->
+          <div onclick="togglePhilosophyDetail('politik')" class="cursor-pointer bg-white rounded-2xl p-6 border-2 border-slate-200 hover:border-[#D97706] shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-50 text-[#D97706] text-xs font-bold">Dimensi 3</span>
+                <span class="text-xs font-semibold text-slate-400">John Rawls (1993) &amp; Rukun Negara</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A] mb-2">Falsafah Politik &amp; Kemasyarakatan</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Mengimbangi hak kebebasan bersuara dengan tanggungjawab sosial, keluhuran perlembagaan, dan keharmonian masyarakat majmuk.
+              </p>
+            </div>
+            <div id="phil-politik" class="hidden mt-4 pt-4 border-t border-slate-100 text-xs text-slate-700 bg-amber-50/50 p-3 rounded-xl">
+              <strong>Aplikasi Digital:</strong> Memahami bahawa kebebasan bersuara tidak merangkumi ucapan kebencian (3R) atau hasutan yang mengancam keselamatan dan perpaduan nasional.
+            </div>
+            <div class="mt-4 text-xs font-bold text-[#D97706] flex items-center gap-1">
+              <span>Lihat aplikasi praktikal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Teras Benteng Nilai -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="mb-6">
+          <h2 class="text-2xl font-extrabold text-[#0F172A]">6 Teras Benteng Nilai</h2>
+          <p class="text-slate-600 text-sm mt-1">Enam tiang utama yang membentuk daya tahan intelektual dan moral belia.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">⚖️</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Kebenaran</h4>
+            <p class="text-xs text-slate-500 mt-1">Berpaksikan fakta &amp; bukti sahih</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">📚</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Ilmu</h4>
+            <p class="text-xs text-slate-500 mt-1">Literasi media &amp; pemikiran kritis</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">🤝</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Manusia</h4>
+            <p class="text-xs text-slate-500 mt-1">Empati &amp; hormat kepelbagaian</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">🧭</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Nilai</h4>
+            <p class="text-xs text-slate-500 mt-1">Wasatiyyah &amp; etika mulia</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">💻</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Teknologi</h4>
+            <p class="text-xs text-slate-500 mt-1">Celik algoritma &amp; etika AI</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+            <div class="text-2xl mb-2">🇲🇾</div>
+            <h4 class="font-bold text-sm text-[#0F172A]">Tanggungjawab</h4>
+            <p class="text-xs text-slate-500 mt-1">Patriotisme &amp; keharmonian awam</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Segmen Sasaran Belia -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Segmen Sasaran Belia (15–30 Tahun)</h2>
+          <p class="text-slate-600 mt-2 text-sm">Pendekatan modul disesuaikan mengikut tahap kematangan dan ekosistem digital setiap kumpulan.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] text-xs font-bold mb-3">15–17 Tahun</span>
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Sekolah Menengah Atas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Fokus kepada kesedaran awal risiko media sosial, tekanan rakan sebaya, dan asas menyemak kesahihan kandungan tular.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] text-xs font-bold mb-3">18–24 Tahun</span>
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Mahasiswa IPTA &amp; IPTS</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Fokus kepada pemikiran kritis, wacana intelektual sihat di kampus, etika kebebasan bersuara, dan menangkis polarisasi ruang gema.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-[#D97706] text-xs font-bold mb-3">25–30 Tahun</span>
+            <h3 class="text-lg font-bold text-[#0F172A] mb-2">Belia Komuniti &amp; Persatuan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Fokus kepada kepimpinan komuniti, intervensi rakan sebaya secara selamat, dan peranan aktif sebagai duta perpaduan digital.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAHAGIAN 2: SIMULASI KAJIAN KES & KUIZ INTERAKTIF                -->
+    <!-- ================================================================ -->
+    <section id="tab-simulasi" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Latihan Interaktif</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">Simulasi Kajian Kes &amp; Kuiz Refleksi</h2>
+          <p class="text-slate-600 text-sm mt-1">Uji daya tahan intelektual anda melalui dilema realistik media sosial dan ujian pengetahuan falsafah.</p>
+        </div>
+
+        <!-- Sub-Tab Switcher -->
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchSimSubTab('kes')" id="subtab-btn-kes" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#0F172A] shadow-sm transition-all">
+            Simulasi Kajian Kes
+          </button>
+          <button onclick="switchSimSubTab('kuiz')" id="subtab-btn-kuiz" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F172A] transition-all">
+            Kuiz Refleksi Benteng
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: SIMULASI KAJIAN KES -->
+      <div id="sim-subtab-kes" class="space-y-6">
+        <!-- Meter Daya Tahan Benteng -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase text-slate-500">Skor Daya Tahan Benteng Anda</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="sim-total-score" class="text-2xl font-extrabold text-[#1E3A8A]">0</span>
+              <span class="text-sm text-slate-500">/ 300 mata</span>
+              <span id="sim-rank-badge" class="ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Belum Dimulakan</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="selectCase(0)" id="case-pill-0" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all">Kes 1: TikTok</button>
+            <button onclick="selectCase(1)" id="case-pill-1" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all">Kes 2: Kampus</button>
+            <button onclick="selectCase(2)" id="case-pill-2" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all">Kes 3: Hasutan</button>
+          </div>
+        </div>
+
+        <!-- Paparan Senario Semasa -->
+        <div id="case-container" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <!-- Dijana oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: KUIZ REFLEKSI BENTENG -->
+      <div id="sim-subtab-kuiz" class="hidden">
+        <div id="quiz-container" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-3xl mx-auto">
+          <!-- Dijana oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAHAGIAN 3: SEMAKAN FAKTA ("SEMAK SEBELUM SEBAR")                -->
+    <!-- ================================================================ -->
+    <section id="tab-semakan" class="tab-section hidden fade-in space-y-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Alat Epistemologi Digital</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">Semakan Fakta: "Semak Sebelum Sebar"</h2>
+        <p class="text-slate-600 text-sm mt-1">Uji kandungan tular menggunakan senarai semak 5 langkah berteraskan Epistemologi Plato &amp; Alvin Goldman (1999).</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Kiri: Input & Senarai Semak -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Pilih Contoh atau Tampal Teks -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <label for="fact-input" class="block text-sm font-bold text-[#0F172A] mb-2">1. Tampal Tajuk / Teks Hantaran Tular atau Pilih Contoh:</label>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button onclick="loadFactExample(0)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#1E3A8A] text-xs font-semibold text-slate-700 transition-colors">
+                Contoh 1: Berita Sensasi 3R
+              </button>
+              <button onclick="loadFactExample(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#1E3A8A] text-xs font-semibold text-slate-700 transition-colors">
+                Contoh 2: Video Deepfake AI
+              </button>
+              <button onclick="loadFactExample(2)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#1E3A8A] text-xs font-semibold text-slate-700 transition-colors">
+                Contoh 3: Kenyataan Rasmi Sahih
+              </button>
+            </div>
+            <textarea id="fact-input" rows="3" placeholder="Tampal teks mesej WhatsApp, tajuk TikTok, atau ciapan media sosial di sini untuk dinilai..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:ring-2 focus:ring-[#0D9488] focus:border-[#0D9488] outline-none"></textarea>
+          </div>
+
+          <!-- 5 Langkah Senarai Semak Epistemologi -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-[#0F172A]">2. Penilaian 5 Langkah Epistemologi</h3>
+              <button onclick="resetFactChecker()" class="text-xs font-semibold text-slate-500 hover:text-[#DC2626]">Set Semula</button>
+            </div>
+
+            <div id="fact-checklist" class="space-y-3">
+              <!-- Dijana oleh JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Meter Risiko Dinamik -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm sticky top-24">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Meter Risiko Kandungan</h3>
+
+            <div id="risk-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-extrabold bg-slate-100 text-slate-600 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              Sila Lengkapkan Senarai Semak
+            </div>
+
+            <!-- Bar Kemajuan Risiko -->
+            <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden mb-2">
+              <div id="risk-bar" class="h-full bg-slate-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-400 mb-6">
+              <span>Rendah (Selamat)</span>
+              <span>Sederhana</span>
+              <span>Tinggi (Propaganda)</span>
+            </div>
+
+            <!-- Syor Tindakan -->
+            <div id="risk-advice" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              Tandakan jawapan bagi 5 kriteria di sebelah kiri untuk mengira tahap risiko manipulasi, ruang gema, atau unsur ekstremisme pada kandungan tersebut.
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Ragu-ragu dengan berita tular?</span>
+              <a href="https://sebenarnya.my" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0D9488] hover:underline">Semak di Sebenarnya.my &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infografik Tanda Amaran Awal (Red Flags) -->
+      <div>
+        <div class="mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Waspada Taktik Digital</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">Tanda Amaran Awal (Red Flags) Ekstremisme Digital</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-[#DC2626] shadow-sm border-x border-b border-slate-200">
+            <div class="text-2xl mb-2">🔥</div>
+            <h4 class="font-bold text-[#0F172A] mb-1.5">Naratif "Kami vs Mereka"</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Melabel kumpulan berbeza kaum, agama atau pandangan sebagai musuh mutlak bagi mencetuskan kebencian kolektif.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-[#D97706] shadow-sm border-x border-b border-slate-200">
+            <div class="text-2xl mb-2">🌀</div>
+            <h4 class="font-bold text-[#0F172A] mb-1.5">Ruang Gema Algoritma</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Suapan media sosial yang hanya memaparkan satu sisi pandangan berulang kali sehingga menumpulkan pemikiran kritis.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-[#1E3A8A] shadow-sm border-x border-b border-slate-200">
+            <div class="text-2xl mb-2">🤖</div>
+            <h4 class="font-bold text-[#0F172A] mb-1.5">Manipulasi AI &amp; Deepfake</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Penggunaan video, suara, atau gambar suntingan AI yang direka untuk memfitnah tokoh atau mencetuskan panik awam.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-[#0D9488] shadow-sm border-x border-b border-slate-200">
+            <div class="text-2xl mb-2">🚪</div>
+            <h4 class="font-bold text-[#0F172A] mb-1.5">Pengasingan Sosial</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Menjauhkan diri daripada keluarga, rakan arus perdana, dan hanya mempercayai kumpulan tertutup (Telegram/Discord).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAHAGIAN 4: SALURAN BANTUAN PANTAS                               -->
+    <!-- ================================================================ -->
+    <section id="tab-bantuan" class="tab-section hidden fade-in space-y-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#DC2626]">Tindakan &amp; Perlindungan</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">Saluran Bantuan Pantas &amp; Intervensi</h2>
+        <p class="text-slate-600 text-sm mt-1">Hubungi pihak berkuasa atau talian sokongan rasmi sekiranya anda mengesan ancaman keselamatan, hasutan 3R, atau memerlukan bantuan kaunseling.</p>
+      </div>
+
+      <!-- Direktori Saluran Rasmi -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- PDRM -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-red-50 text-[#DC2626] text-xs font-extrabold">KECEMASAN &amp; KESELAMATAN</span>
+              <span class="text-2xl">🚔</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#0F172A]">Polis Diraja Malaysia (PDRM)</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Laporkan segera sebarang ugutan keganasan, aktiviti ekstremisme, atau ancaman keselamatan awam di balai polis berdekatan atau melalui aplikasi <strong>Volunteer Smartphone Patrol (VSP)</strong>.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 space-y-2">
+            <a href="tel:999" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white font-bold text-sm transition-colors">
+              Hubungi Talian Kecemasan 999
+            </a>
+          </div>
+        </div>
+
+        <!-- MCMC -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-indigo-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-[#1E3A8A] text-xs font-extrabold">ADUAN MEDIA SOSIAL</span>
+              <span class="text-2xl">📡</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#0F172A]">MCMC &amp; Sebenarnya.my</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Salurkan aduan kandungan jelik, hasutan 3R (Kaum, Agama, Raja), berita palsu, dan propaganda ekstremis di media sosial terus kepada Suruhanjaya Komunikasi dan Multimedia Malaysia.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col gap-2">
+            <a href="https://aduan.mcmc.gov.my" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 text-white font-bold text-sm transition-colors">
+              Portal Aduan MCMC
+            </a>
+            <a href="https://sebenarnya.my" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] font-semibold text-xs transition-colors">
+              Semak Berita di Sebenarnya.my
+            </a>
+          </div>
+        </div>
+
+        <!-- Sokongan Kaunseling -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-teal-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] text-xs font-extrabold">KAUNSELING &amp; SOKONGAN</span>
+              <span class="text-2xl">💚</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#0F172A]">Sokongan Psikososial</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Bantuan sulit bagi belia yang mengalami tekanan emosi, pengasingan sosial, atau memerlukan bimbingan profesional bersama kaunselor bertauliah.
+            </p>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700 font-medium">
+              <li>• <strong>Talian Kasih (KPWKM):</strong> 15999 (24 Jam)</li>
+              <li>• <strong>Talian HEAL (KKM):</strong> 15555</li>
+              <li>• <strong>Unit Kaunseling IPT / Sekolah</strong> masing-masing</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a href="tel:15999" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm transition-colors">
+              Hubungi Talian Kasih 15999
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Intervensi Rakan Sebaya (4 Langkah Selamat) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-[#0F172A] mb-1">Panduan Intervensi Rakan Sebaya (4 Langkah Selamat)</h3>
+        <p class="text-sm text-slate-600 mb-6">Langkah berhemah apabila anda mengesan rakan mula menunjukkan kecenderungan fahaman melampau.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-8 h-8 rounded-full bg-[#1E3A8A] text-white font-bold text-sm items-center justify-center mb-3">1</span>
+            <h4 class="font-bold text-sm text-[#0F172A] mb-1">Dengar Tanpa Menghukum</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Bina ruang komunikasi selamat. Elakkan melabel atau memalukan rakan secara terbuka.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-8 h-8 rounded-full bg-[#0D9488] text-white font-bold text-sm items-center justify-center mb-3">2</span>
+            <h4 class="font-bold text-sm text-[#0F172A] mb-1">Galakkan Pemikiran Kritis</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Tanya soalan terbuka seperti "Dari mana sumber maklumat ini?" secara tenang dan berhemah.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-8 h-8 rounded-full bg-[#D97706] text-white font-bold text-sm items-center justify-center mb-3">3</span>
+            <h4 class="font-bold text-sm text-[#0F172A] mb-1">Elakkan Konfrontasi Agresif</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Perdebatan beremosi hanya mengukuhkan sikap defensif dan menolak mereka lebih jauh ke ruang gema.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-8 h-8 rounded-full bg-[#DC2626] text-white font-bold text-sm items-center justify-center mb-3">4</span>
+            <h4 class="font-bold text-sm text-[#0F172A] mb-1">Rujuk Pihak Berautoriti</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Jika wujud unsur ancaman keselamatan atau keganasan, segera maklumkan kepada kaunselor, pensyarah, atau PDRM.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Penjana Mesej / Panduan Laporan Pantas -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#0F172A] mb-2">Senarai Semak Bukti Sebelum Membuat Aduan</h3>
+            <p class="text-sm text-slate-600 mb-4">Pastikan anda menyimpan maklumat berikut agar aduan kepada MCMC atau PDRM dapat disiasat dengan pantas:</p>
+            <div class="space-y-3">
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" class="mt-1 w-4 h-4 accent-[#0D9488]" />
+                <span class="text-sm text-slate-700"><strong>Tangkapan Skrin (Screenshot):</strong> Paparan jelas kandungan, komen, dan profil akaun.</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" class="mt-1 w-4 h-4 accent-[#0D9488]" />
+                <span class="text-sm text-slate-700"><strong>Pautan URL Rasmi:</strong> Salin pautan terus ke hantaran, video, atau saluran Telegram/WhatsApp.</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" class="mt-1 w-4 h-4 accent-[#0D9488]" />
+                <span class="text-sm text-slate-700"><strong>Tarikh &amp; Masa:</strong> Rekodkan bila kandungan tersebut dilihat atau dimuat naik.</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" class="mt-1 w-4 h-4 accent-[#0D9488]" />
+                <span class="text-sm text-slate-700"><strong>Nama Akaun / ID Pengguna:</strong> Catatkan @username kerana akaun mungkin menukar nama paparan.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <div>
+              <h4 class="text-sm font-bold text-[#0F172A] mb-2">Templat Ringkas Laporan Aduan (Boleh Disalin)</h4>
+              <textarea id="report-template" rows="7" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-700 bg-white focus:outline-none">ADUAN KANDUNGAN HASUTAN / EKSTREMISME DIGITAL
+Platform: [TikTok / Facebook / X / Telegram]
+Nama Akaun / ID: [@username]
+Pautan URL: [Tampal URL di sini]
+Tarikh & Masa Dikesan: [Tarikh & Masa]
+Ringkasan Kesalahan: Kandungan memaparkan unsur hasutan 3R / propaganda melampau / berita palsu yang boleh mengancam keharmonian awam.
+Lampiran: Tangkapan skrin disertakan.</textarea>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <span id="copy-status" class="text-xs font-semibold text-[#0D9488] opacity-0 transition-opacity">Berjaya disalin ke papan keratan!</span>
+              <button onclick="copyReportTemplate()" class="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-colors">
+                Salin Templat Aduan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- BAHAGIAN 5: PELAN AJAR FASILITATOR (BUKU PANDUAN LENGKAP)        -->
+    <!-- ================================================================ -->
+    <section id="tab-fasilitator" class="tab-section hidden fade-in space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">Buku Panduan Guru, Kaunselor &amp; Pemimpin Belia</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">Pelan Ajar Fasilitator Modul Benteng Nilai</h2>
+          <p class="text-slate-600 text-sm mt-1">Jumlah masa keseluruhan: <strong>210 Minit (3 Jam 30 Minit)</strong> merangkumi 4 Unit Teras.</p>
+        </div>
+        <button onclick="window.print()" class="no-print inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-bold text-sm shadow-sm transition-colors self-start">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Cetak Pelan Ajar
+        </button>
+      </div>
+
+      <!-- Penapis Segmen Usia Interaktif -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm no-print">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Pilih Segmen Usia Peserta (Menyesuaikan Pedagogi &amp; Aktiviti):</p>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="setFacilitatorSegment('sekolah')" id="seg-btn-sekolah" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">Sekolah Menengah (15–17 Tahun)</button>
+          <button onclick="setFacilitatorSegment('ipt')" id="seg-btn-ipt" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">Mahasiswa IPT (18–24 Tahun)</button>
+          <button onclick="setFacilitatorSegment('komuniti')" id="seg-btn-komuniti" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">Belia Komuniti (25–30 Tahun)</button>
+        </div>
+        <div id="segment-pedagogy-box" class="mt-4 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-700">
+          <!-- Dijana oleh JS -->
+        </div>
+      </div>
+
+      <!-- 4 Unit Teras Modul (Accordion) -->
+      <div id="facilitator-units" class="space-y-4">
+        <!-- Dijana oleh JS -->
+      </div>
+
+      <!-- Garis Panduan Mengurus Perbincangan Isu Sensitif -->
+      <div class="bg-amber-50/70 rounded-3xl p-6 sm:p-8 border border-amber-200">
+        <h3 class="text-lg font-extrabold text-[#0F172A] mb-3 flex items-center gap-2">
+          <span>🛡️</span> Garis Panduan Mengurus Perbincangan Isu Sensitif Secara Selamat
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div class="bg-white/80 p-4 rounded-xl border border-amber-100">
+            <h4 class="font-bold text-[#0F172A] mb-1">1. Peraturan Ruang Selamat (Safe Space)</h4>
+            <p class="text-xs leading-relaxed">Tetapkan adab perbincangan dari awal: hormati pandangan berbeza, kritik idea bukan individu, dan larang sebarang penghinaan 3R.</p>
+          </div>
+          <div class="bg-white/80 p-4 rounded-xl border border-amber-100">
+            <h4 class="font-bold text-[#0F172A] mb-1">2. Kawalan Emosi &amp; Pendekatan Neutral-Berfakta</h4>
+            <p class="text-xs leading-relaxed">Fasilitator hendaklah kekal tenang, objektif, dan merujuk kepada fakta sahih serta prinsip Perlembagaan/Rukun Negara apabila perbincangan menjadi tegang.</p>
+          </div>
+          <div class="bg-white/80 p-4 rounded-xl border border-amber-100 sm:col-span-2">
+            <h4 class="font-bold text-[#DC2626] mb-1">3. Nota Batasan Modul (Penting)</h4>
+            <p class="text-xs leading-relaxed">Modul Benteng Nilai berfungsi sebagai <strong>program kesedaran dan pencegahan awal (primary prevention)</strong>. Ia bukan instrumen pemulihan bagi kes ekstremisme berat atau radikalisasi tegar—kes sedemikian wajib dirujuk kepada pihak berautoriti (PDRM / pakar pemulihan bertauliah).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER AKADEMIK ================= -->
+  <footer class="bg-[#0F172A] text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-[#1E3A8A] flex items-center justify-center text-[#2DD4BF] font-extrabold text-sm">B</div>
+            <span class="text-lg font-extrabold text-white tracking-tight">BENTENG</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            <strong>Modul Benteng Nilai:</strong> Kesedaran Ancaman Fahaman Ekstremisme Belia. Dibangunkan untuk tugasan kursus <strong>CTU 556: Falsafah dan Cabaran Semasa</strong>.
+          </p>
+          <p class="text-xs text-slate-400 mt-3">
+            Fakulti Kejuruteraan Elektrik • Kumpulan <strong>CTU 556-EE223H</strong><br />
+            Pensyarah: <span class="text-white font-semibold">Dr. Syed Shahridzan bin Syed Mohamed</span>
+          </p>
+        </div>
+        <div class="md:text-right">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#2DD4BF] mb-2">Ahli Kumpulan Pembangun</h4>
+          <ul class="text-xs text-slate-400 space-y-1">
+            <li>Muhammad Zaim Mukhris bin Dzul'atfi</li>
+            <li>Dzairul Imaan bin Dafizeck</li>
+            <li>Muhammad Fauzan bin Mohd Ghamrawi</li>
+            <li>Muhammad Adeeb bin Saiful Nazim</li>
+            <li>Muhammad Abbas bin Azhar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-800 text-center text-[11px] text-slate-500">
+        &copy; 2026 Projek Akademik CTU 556 - Modul Benteng Nilai. Semua maklumat adalah untuk tujuan pendidikan dan pencegahan awal.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SKRIP INTERAKTIF JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // 1. NAVIGASI TAB UTAMA
+    // =========================================================================
+    function switchTab(tabId) {
+      // Sembunyikan semua bahagian
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      // Kemas kini gaya butang navigasi (desktop & mudah alih)
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-[#1E3A8A]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-[#1E3A8A]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle detail falsafah di halaman Utama
+    function togglePhilosophyDetail(key) {
+      const el = document.getElementById('phil-' + key);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 2. SIMULASI KAJIAN KES & KUIZ REFLEKSI
+    // =========================================================================
+    function switchSimSubTab(sub) {
+      const btnKes = document.getElementById('subtab-btn-kes');
+      const btnKuiz = document.getElementById('subtab-btn-kuiz');
+      const secKes = document.getElementById('sim-subtab-kes');
+      const secKuiz = document.getElementById('sim-subtab-kuiz');
+
+      if (sub === 'kes') {
+        secKes.classList.remove('hidden');
+        secKuiz.classList.add('hidden');
+        btnKes.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#0F172A] shadow-sm transition-all';
+        btnKuiz.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F172A] transition-all';
+      } else {
+        secKes.classList.add('hidden');
+        secKuiz.classList.remove('hidden');
+        btnKuiz.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#0F172A] shadow-sm transition-all';
+        btnKes.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0F172A] transition-all';
+      }
+    }
+
+    // Data 3 Senario Simulasi Kajian Kes
+    const caseScenarios = [
+      {
+        title: "Kes 1: Video Tular TikTok & Ruang Gema",
+        dimension: "Dimensi Epistemologi (Plato & Alvin Goldman)",
+        badgeColor: "bg-indigo-50 text-[#1E3A8A]",
+        scenario: "Anda sedang melayari TikTok dan muncul satu video berdurasi 30 saat dengan muzik dramatik. Video tersebut mendakwa satu kaum tertentu sedang merancang agenda jahat, menggunakan rakaman suara yang kedengaran seperti janaan AI. Ruangan komen dipenuhi kata-kata kesat dan algoritma mula memaparkan lebih banyak video serupa di FYP anda.",
+        options: [
+          {
+            label: "A. Kongsi terus ke kumpulan WhatsApp keluarga supaya semua berwaspada.",
+            score: 20,
+            status: "Risiko Tinggi",
+            statusColor: "text-[#DC2626] bg-red-50 border-red-200",
+            impact: "Menyebarkan kandungan tidak sahih mempercepatkan panik awam dan memarakkan ketegangan kaum.",
+            analysis: "Dari sudut Epistemologi (Alvin Goldman), anda menerima maklumat tanpa mengesahkan autoriti sumber dan membiarkan emosi mengatasi rasional."
+          },
+          {
+            label: "B. Tinggalkan komen marah untuk membalas kecaman netizen lain.",
+            score: 40,
+            status: "Kurang Tepat",
+            statusColor: "text-[#D97706] bg-amber-50 border-amber-200",
+            impact: "Interaksi (komen marah) dibaca oleh algoritma TikTok sebagai 'engagement' tinggi, lalu menyebarkan video provokasi itu kepada lebih ramai pengguna.",
+            analysis: "Tindakan ini mengukuhkan ruang gema (echo chamber) dan tidak menyelesaikan masalah maklumat palsu secara epistemik."
+          },
+          {
+            label: "C. Semak kesahihan di Sebenarnya.my, klik 'Not Interested' & laporkan video.",
+            score: 100,
+            status: "Tindakan Benteng Terbaik",
+            statusColor: "text-[#0D9488] bg-teal-50 border-teal-200",
+            impact: "Memutuskan rantaian penyebaran propaganda AI, membersihkan algoritma FYP anda, dan membantu platform menurunkan kandungan berbahaya.",
+            analysis: "Menepati Epistemologi Plato & Goldman: mengutamakan ilmu berbukti (justified true belief) dan literasi media kritis."
+          }
+        ]
+      },
+      {
+        title: "Kes 2: Kumpulan Telegram Kampus & Tekanan Rakan",
+        dimension: "Dimensi Aksiologi & Etika (Aristotle - Golden Mean)",
+        badgeColor: "bg-teal-50 text-[#0D9488]",
+        scenario: "Dalam kumpulan Telegram tidak rasmi kampus, seorang rakan senior mula berkongsi mesej berunsur ekstrem yang melabel pelajar berbeza pandangan sebagai 'musuh' dan mengajak ahli kumpulan melancarkan kempen boikot serta gangguan siber secara agresif terhadap mereka.",
+        options: [
+          {
+            label: "A. Menyertai kempen tersebut kerana takut dipulaukan oleh rakan senior.",
+            score: 20,
+            status: "Risiko Tinggi",
+            statusColor: "text-[#DC2626] bg-red-50 border-red-200",
+            impact: "Menyuburkan budaya buli siber, polarisasi kampus, dan menormalisasi tingkah laku ekstremisme dalam kalangan mahasiswa.",
+            analysis: "Melanggar prinsip Virtue Ethics Aristotle kerana gagal mengamalkan keberanian moral dan tunduk kepada fanatisme kelompok."
+          },
+          {
+            label: "B. Menyerang senior tersebut dengan kata-kata kesat di dalam kumpulan.",
+            score: 50,
+            status: "Kurang Seimbang",
+            statusColor: "text-[#D97706] bg-amber-50 border-amber-200",
+            impact: "Mencetuskan pertelingkahan terbuka yang mengeruhkan suasana dan mengukuhkan sikap defensif pihak ekstrem.",
+            analysis: "Tidak menepati konsep Golden Mean (kesederhanaan/wasatiyyah) kerana bertindak secara melampau dari sudut emosi."
+          },
+          {
+            label: "C. Menolak secara berhemah, ingatkan adab perbincangan & rujuk penasihat/HEP jika berterusan.",
+            score: 100,
+            status: "Tindakan Benteng Terbaik",
+            statusColor: "text-[#0D9488] bg-teal-50 border-teal-200",
+            impact: "Mengekalkan keharmonian kampus, menunjukkan contoh kepimpinan matang, dan menyekat budaya ekstremisme secara berhemah.",
+            analysis: "Mengamalkan Golden Mean Aristotle & nilai wasatiyyah: tegas menolak kemudaratan tetapi tetap beradab dan berempati."
+          }
+        ]
+      },
+      {
+        title: "Kes 3: Kebebasan Bersuara vs Hasutan 3R",
+        dimension: "Dimensi Falsafah Politik (John Rawls & Rukun Negara)",
+        badgeColor: "bg-amber-50 text-[#D97706]",
+        scenario: "Sebuah akaun media sosial terkenal memuat naik hantaran yang menghina amalan agama tertentu dan menghasut pengikutnya bertindak ganas, sambil menggunakan alasan 'ini hak kebebasan bersuara saya di negara demokrasi'.",
+        options: [
+          {
+            label: "A. Biarkan sahaja kerana kebebasan bersuara bermaksud sesiapa boleh berkata apa sahaja.",
+            score: 20,
+            status: "Salah Faham Konsep",
+            statusColor: "text-[#DC2626] bg-red-50 border-red-200",
+            impact: "Membiarkan ucapan kebencian (hate speech) berleluasa sehingga mengancam keselamatan awam dan perpaduan negara.",
+            analysis: "Menurut John Rawls (1993), kebebasan individu mempunyai batas apabila ia menceroboh hak, keselamatan, dan maruah warganegara lain."
+          },
+          {
+            label: "B. Kongsi semula hantaran tersebut untuk mengecamnya di profil sendiri.",
+            score: 40,
+            status: "Kurang Tepat",
+            statusColor: "text-[#D97706] bg-amber-50 border-amber-200",
+            impact: "Walaupun berniat mengecam, tindakan berkongsi semula (repost) secara tidak langsung memberi publisiti percuma kepada penghasut.",
+            analysis: "Kurang strategik dalam tanggungjawab sosial digital kerana memperluaskan jangkauan mesej kebencian."
+          },
+          {
+            label: "C. Simpan tangkapan skrin sebagai bukti dan laporkan ke Portal Aduan MCMC.",
+            score: 100,
+            status: "Tindakan Benteng Terbaik",
+            statusColor: "text-[#0D9488] bg-teal-50 border-teal-200",
+            impact: "Memastikan tindakan undang-undang diambil melalui saluran rasmi sambil memelihara keluhuran perlembagaan dan kedaulatan undang-undang.",
+            analysis: "Selari dengan Falsafah Politik Rawls dan prinsip Rukun Negara: mengimbangi kebebasan dengan tanggungjawab sosial."
+          }
+        ]
+      }
+    ];
+
+    let currentCaseIdx = 0;
+    let caseScores = [0, 0, 0];
+    let caseAnswered = [null, null, null];
+
+    function selectCase(idx) {
+      currentCaseIdx = idx;
+      renderCase();
+    }
+
+    function renderCase() {
+      // Kemas kini pil kes
+      for (let i = 0; i < 3; i++) {
+        const pill = document.getElementById('case-pill-' + i);
+        if (i === currentCaseIdx) {
+          pill.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border bg-[#1E3A8A] text-white border-[#1E3A8A] shadow-sm transition-all';
+        } else if (caseAnswered[i] !== null) {
+          pill.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border bg-teal-50 text-[#0D9488] border-teal-200 transition-all';
+        } else {
+          pill.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition-all';
+        }
+      }
+
+      const c = caseScenarios[currentCaseIdx];
+      const chosen = caseAnswered[currentCaseIdx];
+
+      let optionsHtml = c.options.map((opt, oIdx) => {
+        const isSelected = chosen === oIdx;
+        const borderClass = isSelected ? 'border-[#1E3A8A] bg-indigo-50/60 ring-2 ring-[#1E3A8A]/20' : 'border-slate-200 hover:border-[#1E3A8A]/50 hover:bg-slate-50';
+        return `
+          <button onclick="chooseCaseOption(${oIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition-all ${borderClass}">
+            <span class="text-sm font-semibold text-[#0F172A]">${opt.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (chosen !== null) {
+        const res = c.options[chosen];
+        feedbackHtml = `
+          <div class="mt-6 p-5 rounded-2xl border ${res.statusColor} fade-in space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm">${res.status}</span>
+              <span class="font-extrabold text-sm">+${res.score} Mata Daya Tahan</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Kesan Masyarakat:</strong> ${res.impact}</p>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Analisis Falsafah:</strong> ${res.analysis}</p>
+            ${currentCaseIdx < 2 ? `<div class="pt-2"><button onclick="selectCase(${currentCaseIdx + 1})" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E3A8A] transition-colors">Teruskan ke Kes Seterusnya &rarr;</button></div>` : ''}
+          </div>
+        `;
+      }
+
+      document.getElementById('case-container').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${c.badgeColor}">${c.dimension}</span>
+          <span class="text-xs font-semibold text-slate-400">Senario ${currentCaseIdx + 1} daripada 3</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-[#0F172A] mb-3">${c.title}</h3>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed mb-6">
+          "${c.scenario}"
+        </div>
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Apakah tindakan anda?</p>
+        <div class="space-y-3">${optionsHtml}</div>
+        ${feedbackHtml}
+      `;
+
+      updateTotalSimScore();
+    }
+
+    function chooseCaseOption(oIdx) {
+      caseAnswered[currentCaseIdx] = oIdx;
+      caseScores[currentCaseIdx] = caseScenarios[currentCaseIdx].options[oIdx].score;
+      renderCase();
+    }
+
+    function updateTotalSimScore() {
+      const total = caseScores.reduce((a, b) => a + b, 0);
+      document.getElementById('sim-total-score').textContent = total;
+      const badge = document.getElementById('sim-rank-badge');
+      if (total === 0) {
+        badge.textContent = 'Belum Dimulakan';
+        badge.className = 'ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+      } else if (total >= 260) {
+        badge.textContent = 'Daya Tahan Cemerlang';
+        badge.className = 'ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-[#0D9488]';
+      } else if (total >= 150) {
+        badge.textContent = 'Daya Tahan Sederhana';
+        badge.className = 'ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-[#D97706]';
+      } else {
+        badge.textContent = 'Perlu Peningkatan';
+        badge.className = 'ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-[#DC2626]';
+      }
+    }
+
+    // Data 6 Soalan Kuiz Refleksi Benteng
+    const quizQuestions = [
+      {
+        q: "Apakah yang dimaksudkan dengan 'ruang gema' (echo chamber) di media sosial?",
+        options: [
+          "Ciri audio khas dalam aplikasi TikTok",
+          "Persekitaran digital di mana pengguna hanya terdedah kepada pandangan yang sama berulang kali sehingga mengukuhkan bias",
+          "Ruang perbincangan akademik rasmi di universiti",
+          "Sistem keselamatan untuk menyekat penggodam"
+        ],
+        answer: 1,
+        exp: "Ruang gema berlaku apabila algoritma media sosial hanya menyuap kandungan yang selari dengan kecenderungan pengguna, sekali gus menyempitkan pemikiran kritis."
+      },
+      {
+        q: "Menurut Epistemologi Sosial (Alvin Goldman, 1999), bagaimanakah kita harus menilai sesuatu maklumat tular?",
+        options: [
+          "Berdasarkan jumlah 'likes' dan perkongsian tertinggi",
+          "Berdasarkan emosi yang ditimbulkan oleh tajuk berita",
+          "Dengan menyemak kredibiliti sumber, bukti sahih, dan konsistensi fakta",
+          "Dengan mempercayai apa sahaja yang dikongsi oleh rakan rapat"
+        ],
+        answer: 2,
+        exp: "Epistemologi menekankan penilaian rasional terhadap autoriti sumber dan bukti bagi membezakan ilmu benar daripada propaganda."
+      },
+      {
+        q: "Konsep 'Golden Mean' oleh Aristotle dalam dimensi Aksiologi & Etika selari dengan nilai...",
+        options: [
+          "Wasatiyyah (kesederhanaan) dan menolak sikap melampau",
+          "Fanatisme kumpulan",
+          "Kebebasan mutlak tanpa batas",
+          "Sikap acuh tak acuh terhadap masyarakat"
+        ],
+        answer: 0,
+        exp: "Golden Mean mengajar kita mengambil jalan tengah yang bijaksana dan seimbang (wasatiyyah), menjauhi ekstremisme mahupun kecuaian moral."
+      },
+      {
+        q: "Berdasarkan Falsafah Politik John Rawls (1993) dan Rukun Negara, apakah batas kebebasan bersuara?",
+        options: [
+          "Tiada sebarang batas di alam maya",
+          "Kebebasan bersuara terhenti apabila ia mencetuskan hasutan, kebencian 3R, atau mengancam keselamatan awam",
+          "Hanya terhad kepada golongan tertentu sahaja",
+          "Boleh menghina pihak lain asalkan menggunakan akaun palsu"
+        ],
+        answer: 1,
+        exp: "Kebebasan bersuara mestilah diimbangi dengan tanggungjawab sosial dan keluhuran perlembagaan demi keharmonian masyarakat majmuk."
+      },
+      {
+        q: "Manakah antara berikut merupakan tanda amaran awal (Red Flag) radikalisasi digital?",
+        options: [
+          "Gemar membaca berita dari pelbagai sumber bertauliah",
+          "Mengasingkan diri daripada keluarga dan mula menggunakan naratif 'kami vs mereka' secara agresif",
+          "Menyertai aktiviti kesukarelawanan komuniti",
+          "Menyemak kesahihan berita di portal Sebenarnya.my"
+        ],
+        answer: 1,
+        exp: "Pengasingan sosial dan polarisasi melampau ('kami vs mereka') adalah petunjuk awal seseorang mula terpengaruh dengan fahaman ekstrem."
+      },
+      {
+        q: "Ke manakah saluran rasmi untuk melaporkan kandungan hasutan 3R dan berita palsu di media sosial Malaysia?",
+        options: [
+          "Menularkannya semula di kumpulan WhatsApp",
+          "Portal Aduan MCMC (aduan.mcmc.gov.my) dan PDRM jika melibatkan ancaman keselamatan",
+          "Membiarkannya tanpa sebarang tindakan",
+          "Berbalah dengan pemilik akaun di ruangan komen"
+        ],
+        answer: 1,
+        exp: "MCMC mengendalikan aduan kandungan media sosial manakala PDRM bertindak terhadap ancaman keselamatan dan ketenteraman awam."
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+
+      if (quizIdx >= quizQuestions.length) {
+        let badge = "Perintis Kesedaran";
+        let badgeColor = "bg-amber-100 text-[#D97706]";
+        if (quizScore >= 5) {
+          badge = "Peneraju Benteng Nilai";
+          badgeColor = "bg-teal-100 text-[#0D9488]";
+        } else if (quizScore >= 3) {
+          badge = "Pengawal Kritis";
+          badgeColor = "bg-indigo-100 text-[#1E3A8A]";
+        }
+
+        container.innerHTML = `
+          <div class="text-center py-6 fade-in">
+            <div class="text-5xl mb-4">🛡️</div>
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold ${badgeColor} mb-3">${badge}</span>
+            <h3 class="text-2xl font-extrabold text-[#0F172A]">Kuiz Refleksi Selesai!</h3>
+            <p class="text-slate-600 mt-2">Skor anda: <strong class="text-[#1E3A8A] text-xl">${quizScore} / ${quizQuestions.length}</strong></p>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-3">Teruskan mengamalkan pemikiran kritis, kesederhanaan (wasatiyyah), dan tanggungjawab sosial dalam setiap interaksi digital anda.</p>
+            <button onclick="resetQuiz()" class="mt-6 px-6 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#0F172A] text-white font-bold text-sm transition-colors">
+              Ulang Kuiz Refleksi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[quizIdx];
+      const progress = ((quizIdx) / quizQuestions.length) * 100;
+
+      const optsHtml = item.options.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx})" id="q-opt-${idx}" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-[#1E3A8A] hover:bg-slate-50 text-sm font-medium text-[#0F172A] transition-all">
+          ${opt}
+        </button>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+            <span>Soalan ${quizIdx + 1} daripada ${quizQuestions.length}</span>
+            <span>Skor Semasa: ${quizScore}</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+            <div class="bg-[#0D9488] h-full transition-all duration-300" style="width: ${progress}%"></div>
+          </div>
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] mb-5">${item.q}</h3>
+        <div class="space-y-3" id="quiz-options">${optsHtml}</div>
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm"></div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizQuestions[quizIdx];
+      const isCorrect = selectedIdx === item.answer;
+      if (isCorrect) quizScore++;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById('q-opt-' + idx);
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('border-[#0D9488]', 'bg-teal-50', 'text-[#0D9488]', 'font-bold');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('border-[#DC2626]', 'bg-red-50', 'text-[#DC2626]');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      fb.className = `mt-5 p-4 rounded-xl text-sm fade-in border ${isCorrect ? 'bg-teal-50 border-teal-200 text-teal-900' : 'bg-red-50 border-red-200 text-red-900'}`;
+      fb.innerHTML = `
+        <p class="font-bold mb-1">${isCorrect ? '✅ Jawapan Tepat!' : '❌ Kurang Tepat.'}</p>
+        <p class="text-xs sm:text-sm leading-relaxed">${item.exp}</p>
+        <button onclick="nextQuiz()" class="mt-4 px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E3A8A] transition-colors">
+          ${quizIdx < quizQuestions.length - 1 ? 'Soalan Seterusnya &rarr;' : 'Lihat Keputusan Akhir'}
+        </button>
+      `;
+    }
+
+    function nextQuiz() {
+      quizIdx++;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 3. SEMAKAN FAKTA ("SEMAK SEBELUM SEBAR")
+    // =========================================================================
+    const factExamples = [
+      "VIRAL!! Sebarkan segera sebelum dipadam! Kumpulan tertentu didakwa sedang merancang sabotaj besar-besaran minggu depan. Jangan percaya media arus perdana!",
+      "Video tular memaparkan tokoh terkenal mengeluarkan kenyataan menghina agama lain, namun pergerakan bibir kelihatan tidak selari dengan audio (disyaki Deepfake AI).",
+      "Kenyataan Media Rasmi Kementerian Kesihatan Malaysia (KKM) bertarikh hari ini mengenai jadual program kesedaran kesihatan mental belia di IPTA seluruh negara."
+    ];
+
+    const factSteps = [
+      {
+        title: "1. Sumber Sahih & Berautoriti?",
+        desc: "Adakah maklumat datang dari media bertauliah/agensi rasmi, atau akaun tanpa nama?",
+        safeLabel: "Ya, Sumber Rasmi",
+        riskLabel: "Tidak / Akaun Ragu"
+      },
+      {
+        title: "2. Manipulasi Emosi?",
+        desc: "Adakah teks menggunakan bahasa marah, takut, tergesa-gesa, atau 'kami vs mereka'?",
+        safeLabel: "Tidak, Nada Neutral",
+        riskLabel: "Ya, Sangat Beremosi"
+      },
+      {
+        title: "3. Bukti Visual / Tanda Janaan AI?",
+        desc: "Adakah gambar/video disahkan konteks tarikhnya dan bebas suntingan/deepfake AI?",
+        safeLabel: "Sahih & Jelas",
+        riskLabel: "Meragukan / Suntingan AI"
+      },
+      {
+        title: "4. Ruang Gema (Echo Chamber)?",
+        desc: "Adakah anda telah menyemak perspektif atau laporan daripada sekurang-kurangnya 2 sumber lain?",
+        safeLabel: "Ya, Sudah Disemak",
+        riskLabel: "Belum / Satu Sisi Sahaja"
+      },
+      {
+        title: "5. Kesan Sosial & Undang-undang?",
+        desc: "Adakah kandungan ini bebas daripada hasutan 3R, fitnah, atau ucapan kebencian?",
+        safeLabel: "Ya, Selamat & Beretika",
+        riskLabel: "Tidak / Berunsur Hasutan"
+      }
+    ];
+
+    let factAnswers = [null, null, null, null, null]; // 'safe' atau 'risk'
+
+    function loadFactExample(idx) {
+      document.getElementById('fact-input').value = factExamples[idx];
+    }
+
+    function renderFactChecklist() {
+      const container = document.getElementById('fact-checklist');
+      container.innerHTML = factSteps.map((step, idx) => {
+        const val = factAnswers[idx];
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-[#0F172A]">${step.title}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">${step.desc}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="setFactAnswer(${idx}, 'safe')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${val === 'safe' ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-white text-slate-600 border-slate-300 hover:bg-teal-50'}">
+                ${step.safeLabel}
+              </button>
+              <button onclick="setFactAnswer(${idx}, 'risk')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${val === 'risk' ? 'bg-[#DC2626] text-white border-[#DC2626]' : 'bg-white text-slate-600 border-slate-300 hover:bg-red-50'}">
+                ${step.riskLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateRiskMeter();
+    }
+
+    function setFactAnswer(idx, status) {
+      factAnswers[idx] = status;
+      renderFactChecklist();
+    }
+
+    function resetFactChecker() {
+      factAnswers = [null, null, null, null, null];
+      document.getElementById('fact-input').value = '';
+      renderFactChecklist();
+    }
+
+    function updateRiskMeter() {
+      const answeredCount = factAnswers.filter(a => a !== null).length;
+      const riskCount = factAnswers.filter(a => a === 'risk').length;
+      const badge = document.getElementById('risk-badge');
+      const bar = document.getElementById('risk-bar');
+      const advice = document.getElementById('risk-advice');
+
+      if (answeredCount === 0) {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-extrabold bg-slate-100 text-slate-600 mb-4';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Sila Lengkapkan Senarai Semak';
+        bar.style.width = '0%';
+        bar.className = 'h-full bg-slate-400 transition-all duration-500';
+        advice.textContent = 'Tandakan jawapan bagi 5 kriteria di sebelah kiri untuk mengira tahap risiko manipulasi, ruang gema, atau unsur ekstremisme pada kandungan tersebut.';
+        return;
+      }
+
+      const pct = Math.max(15, (riskCount / 5) * 100);
+      bar.style.width = pct + '%';
+
+      if (riskCount <= 1) {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-extrabold bg-teal-100 text-[#0D9488] mb-4';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span> Risiko Rendah (Kelihatan Sahih)';
+        bar.className = 'h-full bg-[#0D9488] transition-all duration-500';
+        advice.innerHTML = '<strong>Syor Tindakan:</strong> Kandungan menunjukkan ciri maklumat yang bertanggungjawab. Namun, sentiasa pastikan konteks tarikh adalah terkini sebelum berkongsi.';
+      } else if (riskCount <= 3) {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-extrabold bg-amber-100 text-[#D97706] mb-4';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span> Risiko Sederhana (Perlu Semakan Lanjut)';
+        bar.className = 'h-full bg-[#D97706] transition-all duration-500';
+        advice.innerHTML = '<strong>Syor Tindakan:</strong> JANGAN kongsi dahulu! Terdapat petunjuk ketidakpastian sumber atau manipulasi emosi. Semak di portal <em>Sebenarnya.my</em> atau media bertauliah.';
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-extrabold bg-red-100 text-[#DC2626] mb-4';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse"></span> Risiko Tinggi (Berpotensi Propaganda / Ekstremisme)';
+        bar.className = 'h-full bg-[#DC2626] transition-all duration-500';
+        advice.innerHTML = '<strong>Syor Tindakan Segera:</strong> Berhenti menyebarkan kandungan ini! Ia mempunyai ciri kuat propaganda digital atau hasutan. Simpan tangkapan skrin dan laporkan terus kepada platform serta <strong>Portal Aduan MCMC</strong>.';
+      }
+    }
+
+    // =========================================================================
+    // 4. SALIN TEMPLAT ADUAN (GUNA document.execCommand UNTUK KESERASIAN IFRAME)
+    // =========================================================================
+    function copyReportTemplate() {
+      const textarea = document.getElementById('report-template');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const status = document.getElementById('copy-status');
+        status.classList.remove('opacity-0');
+        setTimeout(() => status.classList.add('opacity-0'), 2500);
+      } catch (err) {
+        // Abaikan jika gagal
+      }
+    }
+
+    // =========================================================================
+    // 5. PELAN AJAR FASILITATOR (PENAPIS SEGMEN & ACCORDION 4 UNIT)
+    // =========================================================================
+    const segmentData = {
+      sekolah: {
+        pedagogy: "<strong>Pendekatan Sekolah Menengah (15–17 Tahun):</strong> Gunakan bahasa santai, visual infografik, permainan kumpulan kecil, dan contoh aplikasi harian (TikTok, Instagram, permainan dalam talian).",
+        activities: [
+          "Pemetaan Suapan (Feed) TikTok: Pelajar melukis 5 jenis kandungan paling kerap muncul di FYP dan mengenal pasti punca algoritma.",
+          "Bengkel Mini 'Fakta atau Auta': Menguji 3 tangkapan skrin berita tular sekolah/remaja menggunakan 5 langkah semakan.",
+          "Main Peranan (Role-Play) Kumpulan WhatsApp Kelas: Cara menegur rakan yang menyebar mesej berunsur kebencian secara berhemah.",
+          "Poster 'Talian Selamat': Menghasilkan kad rujukan pantas nombor bantuan kaunselor sekolah, Talian Kasih 15999 & MCMC."
+        ]
+      },
+      ipt: {
+        pedagogy: "<strong>Pendekatan Mahasiswa IPT (18–24 Tahun):</strong> Galakkan wacana intelektual kritis, perbahasan kajian kes falsafah (Plato, Goldman, Aristotle, Rawls), dan analisis mendalam isu semasa kampus.",
+        activities: [
+          "Audit Algoritma & Ruang Gema: Mahasiswa menganalisis bagaimana polarisasi politik/sosial terbentuk dalam ruang komen X dan Telegram.",
+          "Bengkel Epistemologi 'Semak Sebelum Sebar': Mengesan suntingan deepfake AI dan membandingkan sumber primer vs sekunder.",
+          "Forum Mini Dilema Etika Kampus: Mengaplikasikan konsep Golden Mean Aristotle dalam isu boikot dan perbezaan ideologi.",
+          "Simulasi Pelan Tindakan Komuniti: Merangka kempen kesedaran digital pelajar dan prosedur aduan rasmi MCMC/PDRM."
+        ]
+      },
+      komuniti: {
+        pedagogy: "<strong>Pendekatan Belia Komuniti & Persatuan (25–30 Tahun):</strong> Fokus kepada aplikasi kepimpinan masyarakat, pengurusan krisis kejiranan/kumpulan WhatsApp komuniti, dan intervensi rakan sebaya.",
+        activities: [
+          "Kajian Kes Propaganda Komuniti: Mengenal pasti taktik manipulasi emosi yang sering menyasarkan belia bekerja dan ahli persatuan.",
+          "Bengkel Pengesahan Maklumat Kumpulan Komuniti: Latihan praktikal mematahkan berita palsu 3R dalam kumpulan WhatsApp kejiranan.",
+          "Bengkel Empati Silang Budaya: Dialog terbuka membina titik persamaan dan nilai wasatiyyah dalam komuniti pelbagai kaum.",
+          "Simulasi Intervensi Rakan Sebaya: Latihan 4 langkah menyantuni rakan berisiko dan membina jaringan rujukan PDRM/kaunseling."
+        ]
+      }
+    };
+
+    const coreUnits = [
+      {
+        num: "Unit 1",
+        duration: "45 Minit",
+        title: "Mengenali Ekstremisme Moden & Ancaman Digital",
+        focus: "Definisi ekstremisme, faktor pendorong belia, algoritma media sosial & ruang gema (echo chamber).",
+        objectives: [
+          "Memahami perbezaan antara pandangan kritis yang sihat dengan fahaman ekstremisme.",
+          "Mengenal pasti bagaimana algoritma media sosial memerangkap belia dalam ruang gema."
+        ]
+      },
+      {
+        num: "Unit 2",
+        duration: "60 Minit",
+        title: "Celik Media & Pemikiran Kritis (Dimensi Epistemologi)",
+        focus: "Teori Epistemologi Plato & Alvin Goldman (1999), semakan fakta, pengesanan manipulasi emosi & kandungan AI.",
+        objectives: [
+          "Mengaplikasikan senarai semak 5 langkah 'Semak Sebelum Sebar' terhadap kandungan tular.",
+          "Mengesan tanda-tanda manipulasi emosi dan visual janaan AI (deepfake)."
+        ]
+      },
+      {
+        num: "Unit 3",
+        duration: "60 Minit",
+        title: "Nilai Jati Diri & Kesederhanaan (Dimensi Aksiologi & Etika)",
+        focus: "Konsep Golden Mean Aristotle, prinsip wasatiyyah, empati silang budaya, dan menolak fanatisme.",
+        objectives: [
+          "Mengamalkan pendekatan jalan tengah (wasatiyyah) apabila berhadapan provokasi digital.",
+          "Membina empati dan rasa hormat terhadap kepelbagaian masyarakat majmuk Malaysia."
+        ]
+      },
+      {
+        num: "Unit 4",
+        duration: "45 Minit",
+        title: "Pencegahan, Tanggungjawab Sosial & Saluran Bantuan (Falsafah Kemasyarakatan)",
+        focus: "Falsafah Politik John Rawls (1993) & Rukun Negara, batas kebebasan bersuara, intervensi rakan sebaya & saluran aduan PDRM/MCMC.",
+        objectives: [
+          "Membezakan hak kebebasan bersuara dengan kesalahan hasutan 3R.",
+          "Mengetahui langkah selamat intervensi rakan sebaya dan prosedur aduan rasmi."
+        ]
+      }
+    ];
+
+    let currentSegment = 'ipt';
+    let openUnitIdx = 0;
+
+    function setFacilitatorSegment(seg) {
+      currentSegment = seg;
+      ['sekolah', 'ipt', 'komuniti'].forEach(s => {
+        const btn = document.getElementById('seg-btn-' + s);
+        if (s === seg) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-[#1E3A8A] text-white border-[#1E3A8A] shadow-sm transition-all';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition-all';
+        }
+      });
+
+      document.getElementById('segment-pedagogy-box').innerHTML = segmentData[seg].pedagogy;
+      renderFacilitatorUnits();
+    }
+
+    function toggleUnit(idx) {
+      openUnitIdx = (openUnitIdx === idx) ? -1 : idx;
+      renderFacilitatorUnits();
+    }
+
+    function renderFacilitatorUnits() {
+      const container = document.getElementById('facilitator-units');
+      const segActs = segmentData[currentSegment].activities;
+
+      container.innerHTML = coreUnits.map((u, idx) => {
+        const isOpen = openUnitIdx === idx;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button onclick="toggleUnit(${idx})" class="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-[#1E3A8A] text-white text-xs font-extrabold">${u.num}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-bold">${u.duration}</span>
+                <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">${u.title}</h3>
+              </div>
+              <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} print-expand px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 space-y-4">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Fokus Kandungan</h4>
+                <p class="text-sm text-slate-700">${u.focus}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Objektif Pembelajaran</h4>
+                <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+                  ${u.objectives.map(o => `<li>${o}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-100">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#0D9488] mb-1">Cadangan Aktiviti Interaktif (Disesuaikan Mengikut Segmen)</h4>
+                <p class="text-sm text-slate-800 font-medium">${segActs[idx]}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INISIALISASI AWAL SEMASA HALAMAN DIMUATKAN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('utama');
+      renderCase();
+      renderQuiz();
+      renderFactChecklist();
+      setFacilitatorSegment('ipt');
+    });
+  </script>
+</body>
+</html>
